@@ -6,6 +6,7 @@ API Gateway em NestJS (ESM, TypeScript estrito, Vitest, oxlint).
 
 - Node.js 24+
 - `npm install`
+- `cp .env.example .env` (no PowerShell: `Copy-Item .env.example .env`)
 
 ## Rodando
 
