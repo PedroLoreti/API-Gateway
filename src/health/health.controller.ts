@@ -1,5 +1,9 @@
-import type { Request, Response } from 'express';
+import { Controller, Get } from '@nestjs/common';
 
-export function healthController(_req: Request, res: Response): void {
-  res.json({ status: 'ok' });
+@Controller('health')
+export class HealthController {
+  @Get()
+  health() {
+    return { status: 'ok' };
+  }
 }

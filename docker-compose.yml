@@ -1,0 +1,23 @@
+services:
+  gateway:
+    build: .
+    ports: ['3000:3000'] # só o gateway é exposto ao host
+    env_file: .env
+    depends_on: [catalog, orders]
+    networks: [demo-net]
+    environment:
+      CATALOG_URL: http://catalog:3001
+      ORDERS_URL: http://orders:3002
+
+  catalog:
+    build: ./services/catalog
+    environment: { PORT: 3001 }
+    networks: [demo-net]
+
+  orders:
+    build: ./services/orders
+    environment: { PORT: 3002 }
+    networks: [demo-net]
+
+networks:
+  demo-net:

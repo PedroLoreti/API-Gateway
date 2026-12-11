@@ -52,3 +52,27 @@ A porta vem de `PORT` (padrão `3000`).
 ### Testes
 
 Os testes unitários ficam ao lado do código como `*.spec.ts`; os e2e ficam em `test/`. Mocks usam `vi.fn()`.
+
+## Demo com Docker Compose
+
+Gateway (`:3000`), `catalog` (`:3001`) e `orders` (`:3002`) rodam na mesma rede do Compose (`demo-net`). Só o gateway é exposto ao host; os serviços são alcançados pelo nome (`http://catalog:3001`, `http://orders:3002`).
+
+### Subir
+
+```bash
+docker compose up --build
+```
+
+### Testar
+
+```bash
+curl "http://localhost:3000/health"
+curl "http://localhost:3000/catalog/products?category=books"
+curl -X POST http://localhost:3000/orders -H "Content-Type: application/json" -d '{"item":"x"}'
+```
+
+### Derrubar
+
+```bash
+docker compose down
+```
