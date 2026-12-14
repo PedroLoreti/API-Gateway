@@ -2,6 +2,11 @@
 
 API Gateway em NestJS (ESM, TypeScript estrito, Vitest, oxlint).
 
+## Arquitetura
+
+- [ADR-0001: Arquitetura e contrato HTTP do MVP](docs/adr/0001-arquitetura-do-mvp.md): fronteiras entre Data Plane e Control Plane, transporte HTTP, precedência, rewrite e erros
+- [Exemplos de roteamento](docs/exemplos-de-roteamento.md): requisição → destino esperado
+
 ## Requisitos
 
 - Node.js 24+
